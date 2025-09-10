@@ -1,0 +1,1169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="quickstart"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>Quickstart configuration of PMD. Includes the rules that are most likely to apply everywhere.
+    </description>
+
+    <rule ref="category/java/bestpractices.xml/AbstractClassWithoutAbstractMethod">
+        <priority>5</priority>
+        <description>抽象类未包含抽象方法，可考虑改为普通类或接口，避免设计上的混淆</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AccessorClassGeneration">
+        <priority>4</priority>
+        <description>避免自动生成访问器类，应直接使用封装好的方法或内部类</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AccessorMethodGeneration">
+        <priority>4</priority>
+        <description>不必要的 getter/setter 方法，可能导致类设计臃肿，应仅在需要时生成</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ArrayIsStoredDirectly">
+        <priority>3</priority>
+        <description>数组直接存储可能被外部修改，破坏封装性，应返回副本或使用不可变集合</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidPrintStackTrace">
+        <priority>4</priority>
+        <description>禁止直接调用 printStackTrace，应使用日志框架记录异常信息</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidReassigningCatchVariables">
+        <priority>3</priority>
+        <description>避免在 catch 块中重新赋值异常对象，可能造成异常上下文丢失</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidReassigningLoopVariables">
+        <priority>4</priority>
+        <description>循环变量被重新赋值，可能引起逻辑混乱，应使用新变量</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidReassigningParameters">
+        <priority>4</priority>
+        <description>方法参数被重新赋值，降低可读性，应引入局部变量代替</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidMessageDigestField">
+        <priority>2</priority>
+        <description>MessageDigest 不应作为字段复用，线程不安全，应在方法内创建</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidStringBufferField">
+        <priority>3</priority>
+        <description>StringBuffer 作为字段存在线程安全隐患，应使用局部变量或 StringBuilder</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/AvoidUsingHardCodedIP">
+        <priority>4</priority>
+        <description>避免在代码中硬编码 IP 地址，应通过配置文件或常量管理</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/CheckResultSet">
+        <priority>2</priority>
+        <description>使用 ResultSet 前应检查是否为空，避免引发 SQLException</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ConstantsInInterface">
+        <priority>4</priority>
+        <description>接口中不应定义常量，应使用常量类或枚举，提高可维护性</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/DefaultLabelNotLastInSwitch">
+        <priority>3</priority>
+        <description>switch 语句 default 标签应放在最后，提升可读性</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/DoubleBraceInitialization">
+        <priority>3</priority>
+        <description>双括号初始化会生成匿名类，可能引发内存泄漏，应避免使用</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ExhaustiveSwitchHasDefault">
+        <priority>4</priority>
+        <description>完整覆盖的 switch 不需要 default，否则可能掩盖新枚举值遗漏</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ForLoopCanBeForeach">
+        <priority>5</priority>
+        <description>增强 for 循环比普通 for 循环更简洁，建议替换</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ForLoopVariableCount">
+        <priority>4</priority>
+        <description>for 循环变量过多会降低可读性，应简化逻辑</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/GuardLogStatement">
+        <priority>4</priority>
+        <description>避免在日志语句中拼接字符串，应使用日志占位符</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ImplicitFunctionalInterface">
+        <priority>4</priority>
+        <description>隐式函数式接口定义可读性差，应显式声明 @FunctionalInterface</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/JUnit4SuitesShouldUseSuiteAnnotation">
+        <priority>5</priority>
+        <description>JUnit4 测试应使用 @Suite 注解，替代手动 suite 方法</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/JUnit5TestShouldBePackagePrivate">
+        <priority>5</priority>
+        <description>JUnit5 测试类应为包可见，减少不必要的 public 修饰符</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/JUnitUseExpected">
+        <priority>4</priority>
+        <description>应使用 JUnit 的 expected 机制验证异常，避免 try-catch</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/LiteralsFirstInComparisons">
+        <priority>5</priority>
+        <description>常量应写在比较表达式左边，避免 NullPointerException</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/LooseCoupling">
+        <priority>3</priority>
+        <description>应依赖接口而非实现类，降低耦合度</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/MethodReturnsInternalArray">
+        <priority>3</priority>
+        <description>方法直接返回内部数组会破坏封装，应返回副本</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/MissingOverride">
+        <priority>2</priority>
+        <description>重写方法缺少 @Override 注解，应显式声明</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/NonExhaustiveSwitch">
+        <priority>2</priority>
+        <description>switch 语句未覆盖所有情况，可能遗漏逻辑，应补充完整</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/OneDeclarationPerLine">
+        <priority>5</priority>
+        <description>一行只声明一个变量，提高可读性和可维护性</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/PrimitiveWrapperInstantiation">
+        <priority>4</priority>
+        <description>避免显式创建包装类对象，应使用自动装箱</description>
+    </rule>
+
+    <!--    <rule ref="category/java/bestpractices.xml/RelianceOnDefaultCharset">-->
+    <!--        <priority>3</priority>-->
+    <!--        <description>避免依赖默认字符集，应显式指定 Charset，确保跨平台一致性</description>-->
+    <!--    </rule>-->
+
+    <rule ref="category/java/bestpractices.xml/PreserveStackTrace">
+        <priority>2</priority>
+        <description>重新抛出异常时应保留堆栈信息，否则调试困难</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ReplaceEnumerationWithIterator">
+        <priority>5</priority>
+        <description>应使用 Iterator 替代过时的 Enumeration</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ReplaceHashtableWithMap">
+        <priority>5</priority>
+        <description>Hashtable 已过时，应使用 ConcurrentHashMap 或 HashMap</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/ReplaceVectorWithList">
+        <priority>5</priority>
+        <description>Vector 已过时，应使用 ArrayList 或其他 List 实现</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/SimplifiableTestAssertion">
+        <priority>5</priority>
+        <description>测试断言可简化，应使用更直接的断言方法</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/SystemPrintln">
+        <priority>4</priority>
+        <description>避免使用 System.out.println，应使用日志框架</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestAssertionsShouldIncludeMessage">
+        <priority>5</priority>
+        <description>测试断言应包含消息，便于调试失败原因</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestContainsTooManyAsserts">
+        <priority>4</priority>
+        <description>单元测试断言过多，应拆分为多个测试方法</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestShouldIncludeAssert">
+        <priority>4</priority>
+        <description>单元测试方法应包含至少一个断言，否则没有验证意义</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestShouldUseAfterAnnotation">
+        <priority>5</priority>
+        <description>应使用 @After 进行清理逻辑，而不是在测试方法中手动调用</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestShouldUseBeforeAnnotation">
+        <priority>5</priority>
+        <description>应使用 @Before 注解初始化测试环境</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnitTestShouldUseTestAnnotation">
+        <priority>5</priority>
+        <description>JUnit 测试方法必须添加 @Test 注解</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnnecessaryVarargsArrayCreation">
+        <priority>4</priority>
+        <description>避免不必要的可变参数数组创建，降低内存开销</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnnecessaryWarningSuppression">
+        <priority>4</priority>
+        <description>不必要的 @SuppressWarnings 注解，应移除</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedAssignment">
+        <priority>3</priority>
+        <description>存在未使用的赋值操作，应移除或优化</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedFormalParameter">
+        <priority>3</priority>
+        <description>未使用的方法参数，应删除或注释为保留参数</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable">
+        <priority>2</priority>
+        <description>方法中定义的局部变量未使用，应删除或合理使用</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField">
+        <priority>2</priority>
+        <description>类中未使用的私有字段，应删除以减少冗余</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod">
+        <priority>2</priority>
+        <description>未使用的私有方法，应删除以简化代码</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UseCollectionIsEmpty">
+        <priority>5</priority>
+        <description>使用 isEmpty() 替代 size()==0，语义更清晰</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UseEnumCollections">
+        <priority>5</priority>
+        <description>应使用 EnumSet/EnumMap 管理枚举集合，提升性能</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UseStandardCharsets">
+        <priority>5</priority>
+        <description>应使用 StandardCharsets 常量替代字符串字面量，避免拼写错误</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UseTryWithResources">
+        <priority>2</priority>
+        <description>应使用 try-with-resources 自动关闭资源，避免泄漏</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UseVarargs">
+        <priority>5</priority>
+        <description>可使用可变参数简化方法调用</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/WhileLoopWithLiteralBoolean">
+        <priority>4</priority>
+        <description>避免 while(true) 这类常量布尔循环，应明确退出条件</description>
+    </rule>
+
+
+    <!-- NAMING CONVENTIONS -->
+    <rule ref="category/java/codestyle.xml/ClassNamingConventions">
+        <priority>3</priority>
+        <description>类命名规范：类名应符合驼峰命名规则，避免使用不合适的命名风格</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/FieldNamingConventions">
+        <priority>3</priority>
+        <description>字段命名规范：成员变量应符合命名规则，例如常量大写，下划线分隔</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/FormalParameterNamingConventions">
+        <priority>3</priority>
+        <description>方法参数命名规范：方法形参应遵循驼峰命名，不应使用过短或无意义的名称</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LambdaCanBeMethodReference">
+        <priority>4</priority>
+        <description>Lambda 表达式可简化为方法引用，提高可读性与简洁性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LinguisticNaming">
+        <priority>3</priority>
+        <description>语言学命名规范：变量、方法和类的命名应符合语言习惯，增强可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LocalVariableNamingConventions">
+        <priority>3</priority>
+        <description>局部变量命名规范：局部变量应采用驼峰命名，避免单字符或无意义的名称</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LongVariable">
+        <priority>4</priority>
+        <description>变量名过长：过长的变量名会降低代码可读性，建议保持简洁</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/MethodNamingConventions">
+        <priority>3</priority>
+        <description>方法命名规范：方法应采用动词开头的驼峰命名，增强语义清晰度</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/PackageCase">
+        <priority>2</priority>
+        <description>包命名规范：包名必须全小写，避免大写字母或不规则写法</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ShortClassName">
+        <priority>4</priority>
+        <description>类名过短：过短的类名会降低可读性，应采用有意义的命名</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ShortMethodName">
+        <priority>4</priority>
+        <description>方法名过短：过短的方法名不利于理解，应使用更具描述性的命名</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ShortVariable">
+        <priority>4</priority>
+        <description>变量名过短：除循环变量外，变量名应更具描述性，避免模糊不清</description>
+    </rule>
+
+    <!--    <rule ref="category/java/codestyle.xml/TypeParameterNamingConventions">-->
+    <!--        <priority>3</priority>-->
+    <!--        <description>泛型类型参数命名规范：泛型参数应采用单个大写字母，符合常见习惯</description>-->
+    <!--    </rule>-->
+
+    <rule ref="category/java/codestyle.xml/LocalHomeNamingConvention">
+        <priority>3</priority>
+        <description>本地 Home 类命名规范：EJB 本地 Home 接口应遵循规范命名</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LocalInterfaceSessionNamingConvention">
+        <priority>3</priority>
+        <description>本地接口命名规范：EJB 本地接口应以 Local 结尾，增强一致性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/MDBAndSessionBeanNamingConvention">
+        <priority>3</priority>
+        <description>消息驱动 Bean 和会话 Bean 命名规范：遵循企业级 JavaBean 标准</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/RemoteInterfaceNamingConvention">
+        <priority>3</priority>
+        <description>远程接口命名规范：EJB 远程接口应以 Remote 结尾，便于区分</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/RemoteSessionInterfaceNamingConvention">
+        <priority>3</priority>
+        <description>远程会话接口命名规范：远程会话接口需遵循命名标准，增强一致性</description>
+    </rule>
+
+
+    <!-- OTHER -->
+    <rule ref="category/java/codestyle.xml/AtLeastOneConstructor">
+        <priority>3</priority>
+        <description>类应至少显式声明一个构造函数，否则容易引发可读性和设计上的歧义</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/AvoidDollarSigns">
+        <priority>3</priority>
+        <description>避免在类名或变量名中使用 `$`，通常 `$` 用于内部类或编译器生成代码</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/AvoidProtectedFieldInFinalClass">
+        <priority>2</priority>
+        <description>final 类不能被继承，因此其 protected 字段没有意义，应改为 private</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/AvoidProtectedMethodInFinalClassNotExtending">
+        <priority>2</priority>
+        <description>final 类无法扩展，protected 方法没有实际用途，应改为 private</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/AvoidUsingNativeCode">
+        <priority>3</priority>
+        <description>避免直接使用 native 代码，除非必要，否则可能降低可移植性与安全性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/BooleanGetMethodName">
+        <priority>3</priority>
+        <description>布尔型 getter 方法应以 isXxx 命名，而不是 getXxx，以符合 JavaBean 规范</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/CallSuperInConstructor">
+        <priority>3</priority>
+        <description>构造函数中应显式调用 super()，确保父类正确初始化</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/CommentDefaultAccessModifier">
+        <priority>4</priority>
+        <description>建议明确指定访问修饰符，而不是依赖默认修饰符，提升可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ConfusingTernary">
+        <priority>3</priority>
+        <description>避免使用难以理解的三元运算符，建议改用 if-else 提升可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ControlStatementBraces">
+        <priority>2</priority>
+        <description>控制语句应始终使用大括号，避免潜在的逻辑错误</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/EmptyMethodInAbstractClassShouldBeAbstract">
+        <priority>3</priority>
+        <description>抽象类中的空方法应声明为 abstract，而不是提供空实现</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ExtendsObject">
+        <priority>4</priority>
+        <description>类不应显式继承 java.lang.Object，因为所有类默认继承它</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/FieldDeclarationsShouldBeAtStartOfClass">
+        <priority>3</priority>
+        <description>字段声明应集中在类的开头，提高代码组织性和可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/FinalParameterInAbstractMethod">
+        <priority>4</priority>
+        <description>抽象方法中的参数不应声明为 final，因为子类重写时没有意义</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/ForLoopShouldBeWhileLoop">
+        <priority>4</priority>
+        <description>当循环逻辑更像 while 时，不应使用 for，提高语义一致性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/IdenticalCatchBranches">
+        <priority>3</priority>
+        <description>多个 catch 分支具有相同代码块时，应合并以减少冗余</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/LocalVariableCouldBeFinal">
+        <priority>4</priority>
+        <description>局部变量应尽可能声明为 final，以增加不可变性和可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/MethodArgumentCouldBeFinal">
+        <priority>4</priority>
+        <description>方法参数应尽可能声明为 final，避免被意外修改</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/NoPackage">
+        <priority>2</priority>
+        <description>类必须声明在某个包中，避免使用默认包</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UseExplicitTypes">
+        <priority>4</priority>
+        <description>建议显式声明变量类型，避免过度依赖 var 提升代码可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UseUnderscoresInNumericLiterals">
+        <priority>4</priority>
+        <description>使用下划线分隔长数字字面量，提高可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/OnlyOneReturn">
+        <priority>4</priority>
+        <description>一个方法最好只有一个 return 语句，增强逻辑一致性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/PrematureDeclaration">
+        <priority>4</priority>
+        <description>变量应在首次使用前声明，避免提前声明未使用的变量</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/TooManyStaticImports">
+        <priority>4</priority>
+        <description>避免过多静态导入，可能降低代码可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryAnnotationValueElement">
+        <priority>4</priority>
+        <description>当注解的值元素名称为 "value" 时，可以省略显式赋值</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryBoxing">
+        <priority>4</priority>
+        <description>避免不必要的装箱操作，直接使用基本类型即可</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryCast">
+        <priority>4</priority>
+        <description>避免冗余的类型转换，提高代码简洁性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryConstructor">
+        <priority>4</priority>
+        <description>没有逻辑的构造函数是冗余的，应删除</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryFullyQualifiedName">
+        <priority>4</priority>
+        <description>在有 import 的情况下，避免使用全限定类名</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryImport">
+        <priority>3</priority>
+        <description>删除未使用的 import，提高代码整洁性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryModifier">
+        <priority>4</priority>
+        <description>避免使用冗余的修饰符（如接口中的 public abstract）</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessaryReturn">
+        <priority>4</priority>
+        <description>方法末尾的 return 语句是多余的，应删除</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UseDiamondOperator">
+        <priority>3</priority>
+        <description>在泛型初始化时使用菱形操作符 &lt;&gt; 简化代码</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UselessParentheses">
+        <priority>4</priority>
+        <description>避免不必要的括号，保持代码简洁</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UselessQualifiedThis">
+        <priority>4</priority>
+        <description>避免不必要的 this 限定，保持代码清晰</description>
+    </rule>
+
+    <!--    <rule ref="category/java/codestyle.xml/VariableCanBeInlined">-->
+    <!--        <priority>4</priority>-->
+    <!--        <description>临时变量可直接内联到表达式中，避免冗余声明</description>-->
+    <!--    </rule>-->
+
+
+    <rule ref="category/java/design.xml/AbstractClassWithoutAnyMethod">
+        <priority>3</priority>
+        <description>抽象类中没有任何方法，通常没有意义，建议移除或重构。</description>
+    </rule>
+    <!-- <rule ref="category/java/design.xml/AvoidCatchingGenericException">
+        <priority>2</priority>
+        <description>避免捕获通用异常（如 Exception/Throwable），可能掩盖具体错误，降低代码可维护性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidDeeplyNestedIfStmts">
+        <priority>3</priority>
+        <description>避免过深的 if 嵌套，降低代码复杂度，提高可读性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidRethrowingException">
+        <priority>3</priority>
+        <description>避免无意义地重新抛出捕获的异常，可能导致堆栈信息丢失。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidThrowingNewInstanceOfSameException">
+        <priority>3</priority>
+        <description>避免抛出与捕获相同类型的新异常对象，会增加代码冗余和复杂性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidThrowingNullPointerException">
+        <priority>1</priority>
+        <description>避免主动抛出 NullPointerException，应通过非空检查来避免空指针问题。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidThrowingRawExceptionTypes">
+        <priority>2</priority>
+        <description>避免抛出未经封装的原始异常类型（如 Throwable、Exception），影响代码可维护性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/AvoidUncheckedExceptionsInSignatures">
+        <priority>4</priority>
+        <description>方法签名中不应显式声明未检查异常（RuntimeException 及其子类）。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/ClassWithOnlyPrivateConstructorsShouldBeFinal">
+        <priority>2</priority>
+        <description>仅包含私有构造函数的类应声明为 final，以避免被继承。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/CognitiveComplexity">
+        <priority>3</priority>
+        <description>避免方法过高的认知复杂度，保持代码清晰易读。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/CollapsibleIfStatements">
+        <priority>4</priority>
+        <description>多个连续的 if 语句可以合并以提高代码简洁性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/CouplingBetweenObjects">
+        <priority>3</priority>
+        <description>类之间过高的耦合度会降低代码的可维护性和可扩展性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <priority>2</priority>
+        <description>避免方法圈复杂度过高，提高代码的可测试性和可维护性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/DataClass">
+        <priority>3</priority>
+        <description>仅包含字段和 getter/setter 的类通常被认为是数据类，应考虑设计模式优化。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/DoNotExtendJavaLangError">
+        <priority>1</priority>
+        <description>不要扩展 java.lang.Error，它表示严重的 JVM 错误，通常不应由应用抛出。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/ExceptionAsFlowControl">
+        <priority>2</priority>
+        <description>不要使用异常来实现业务流程控制，会严重影响性能和可读性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/ExcessiveImports">
+        <priority>4</priority>
+        <description>避免过多 import 语句，说明类可能职责过重。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/ExcessiveParameterList">
+        <priority>3</priority>
+        <description>方法参数过多会影响可维护性，应考虑使用对象封装。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/ExcessivePublicCount">
+        <priority>3</priority>
+        <description>类中公共成员过多可能违反封装原则。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/FinalFieldCouldBeStatic">
+        <priority>4</priority>
+        <description>final 字段如果值相同，建议声明为 static 以减少内存占用。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/GodClass">
+        <priority>2</priority>
+        <description>上帝类（God Class）承担过多职责，应拆分成更小的类。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/ImmutableField">
+        <priority>3</priority>
+        <description>不可变字段应声明为 final，确保线程安全。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/InvalidJavaBean">
+        <priority>4</priority>
+        <description>JavaBean 必须符合规范：必须有无参构造函数，getter/setter 方法等。</description>
+    </rule> -->
+
+    <!-- <rule ref="category/java/design.xml/LawOfDemeter">
+        <priority>3</priority>
+        <description>遵循迪米特法则，减少对象间的直接依赖。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/LogicInversion">
+        <priority>4</priority>
+        <description>逻辑表达式应尽量保持直接形式，避免不必要的取反逻辑。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/LoosePackageCoupling">
+        <priority>3</priority>
+        <description>避免包间耦合过紧，否则难以独立演化。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/MutableStaticState">
+        <priority>2</priority>
+        <description>避免可变的静态状态，会引入全局副作用和线程安全问题。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/NcssCount">
+        <priority>4</priority>
+        <description>方法的语句数量过多，可能表示代码过于复杂。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/NPathComplexity">
+        <priority>3</priority>
+        <description>避免方法路径复杂度过高，影响可读性。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/SignatureDeclareThrowsException">
+        <priority>3</priority>
+        <description>方法签名中不应声明抛出通用 Exception，应明确声明具体异常类型。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/SimplifiedTernary">
+        <priority>5</priority>
+        <description>简化三元运算表达式，去掉冗余条件。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/SimplifyBooleanExpressions">
+        <priority>4</priority>
+        <description>简化布尔表达式，例如去掉无意义的 `== true`。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/SimplifyBooleanReturns">
+        <priority>5</priority>
+        <description>避免 `if (x) return true; else return false;`，可以直接 `return x;`。</description>
+    </rule>
+
+    <rule ref="category/java/design.xml/SimplifyConditional">
+        <priority>4</priority>
+        <description>简化条件表达式，去掉冗余的逻辑结构。</description>
+    </rule>
+
+    <rule ref="category/java/design.xml/SingularField">
+        <priority>3</priority>
+        <description>类中仅被单一方法引用的字段可能是不必要的，应内联或移除。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/SwitchDensity">
+        <priority>4</priority>
+        <description>switch 分支过多时应考虑重构为多态或映射表。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/TooManyFields">
+        <priority>3</priority>
+        <description>类中字段过多，可能违反单一职责原则。</description>
+    </rule> -->
+    <!-- <rule ref="category/java/design.xml/TooManyMethods">
+        <priority>3</priority>
+        <description>类中方法过多，说明职责过重。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/UselessOverridingMethod">
+        <priority>4</priority>
+        <description>无意义的重写方法应删除，直接使用父类方法。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/design.xml/UseObjectForClearerAPI">
+        <priority>4</priority>
+        <description>建议使用对象而非多个参数来提高 API 可读性和扩展性。</description>
+    </rule> -->
+
+    <rule ref="category/java/design.xml/UseUtilityClass">
+        <priority>4</priority>
+        <description>仅包含静态方法的类应声明为工具类（private 构造函数 + final）。</description>
+    </rule>
+
+
+    <!-- ================= Documentation Rules ================= -->
+
+    <!-- 注释内容规则 -->
+    <!-- <rule ref="category/java/documentation.xml/CommentContent" /> -->
+    <!-- <rule ref="category/java/documentation.xml/CommentRequired" /> -->
+    <!-- <rule ref="category/java/documentation.xml/CommentSize" /> -->
+
+    <rule ref="category/java/documentation.xml/UncommentedEmptyConstructor">
+        <priority>3</priority>
+        <description>检测没有注释的空构造函数。</description>
+    </rule>
+
+    <rule ref="category/java/documentation.xml/UncommentedEmptyMethodBody">
+        <priority>3</priority>
+        <description>检测没有注释的空方法体。</description>
+    </rule>
+
+    <!--    <rule ref="category/java/documentation.xml/CommentDefaultAccessModifier">-->
+    <!--        <priority>4</priority>-->
+    <!--        <description>建议为默认访问修饰符的成员写明注释。</description>-->
+    <!--    </rule>-->
+
+    <rule ref="category/java/documentation.xml/CommentRequired">
+        <priority>2</priority>
+        <description>公共类、方法和字段必须有 JavaDoc 注释。</description>
+    </rule>
+
+    <rule ref="category/java/documentation.xml/CommentContent">
+        <priority>4</priority>
+        <description>检查注释的内容是否符合约定。</description>
+    </rule>
+
+    <rule ref="category/java/documentation.xml/CommentSize">
+        <priority>5</priority>
+        <description>检测注释是否过大或过小，不符合代码规范。</description>
+    </rule>
+
+
+    <!-- ================= Error Prone Rules ================= -->
+
+    <rule ref="category/java/errorprone.xml/AssignmentInOperand">
+        <priority>3</priority>
+        <description>避免在表达式中使用赋值操作，可能导致可读性差和隐藏错误。</description>
+        <properties>
+            <property name="allowWhile" value="true"/>
+        </properties>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/AssignmentToNonFinalStatic">
+        <priority>2</priority>
+        <description>避免修改非 final 的 static 字段，可能引起线程安全或全局状态问题。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/AvoidAccessibilityAlteration">
+        <priority>3</priority>
+        <description>避免通过反射修改成员可访问性，可能导致安全和维护问题。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/AvoidAssertAsIdentifier" /> -->
+
+    <rule ref="category/java/errorprone.xml/AvoidBranchingStatementAsLastInLoop">
+        <priority>4</priority>
+        <description>避免在循环末尾使用分支语句（如 break/return），可能导致逻辑混乱。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/AvoidCallingFinalize" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/AvoidCatchingNPE" /> -->
+
+    <rule ref="category/java/errorprone.xml/AvoidCatchingThrowable">
+        <priority>2</priority>
+        <description>避免捕获 Throwable，可能会屏蔽严重的系统错误。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/AvoidDecimalLiteralsInBigDecimalConstructor">
+        <priority>3</priority>
+        <description>不要使用 BigDecimal(String) 构造函数，可能导致精度问题，推荐使用 BigDecimal.valueOf。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/AvoidDuplicateLiterals" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/AvoidEnumAsIdentifier" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/AvoidFieldNameMatchingMethodName" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/AvoidFieldNameMatchingTypeName" /> -->
+
+    <rule ref="category/java/errorprone.xml/AvoidInstanceofChecksInCatchClause">
+        <priority>4</priority>
+        <description>避免在 catch 子句中使用 instanceof，推荐使用多 catch。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/AvoidLiteralsInIfCondition" /> -->
+
+    <rule ref="category/java/errorprone.xml/AvoidMultipleUnaryOperators">
+        <priority>5</priority>
+        <description>避免使用多个一元运算符（如 !!true），会降低可读性。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues">
+        <priority>4</priority>
+        <description>避免使用八进制字面量，可能导致混淆。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/BeanMembersShouldSerialize" /> -->
+
+    <rule ref="category/java/errorprone.xml/BrokenNullCheck">
+        <priority>3</priority>
+        <description>检测总是为真或总是为假的空指针检查，属于无效逻辑。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/CallSuperFirst" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/CallSuperLast" /> -->
+
+    <rule ref="category/java/errorprone.xml/CheckSkipResult">
+        <priority>3</priority>
+        <description>检测方法调用的返回值被忽略，可能导致逻辑缺陷。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray">
+        <priority>2</priority>
+        <description>避免使用 toArray() 时未指定类型转换，可能抛出 ClassCastException。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/CloneMethodMustBePublic">
+        <priority>4</priority>
+        <description>clone() 方法必须为 public。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/CloneMethodMustImplementCloneable">
+        <priority>3</priority>
+        <description>实现 clone() 的类必须实现 Cloneable 接口。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/CloneMethodReturnTypeMustMatchClassName">
+        <priority>3</priority>
+        <description>clone() 方法的返回类型必须为当前类。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/CloneThrowsCloneNotSupportedException"/> deprecated -->
+
+    <rule ref="category/java/errorprone.xml/CloseResource">
+        <priority>2</priority>
+        <description>使用后必须关闭资源（如文件、流、数据库连接）。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/ConfusingArgumentToVarargsMethod"/> -->
+
+    <rule ref="category/java/errorprone.xml/CompareObjectsWithEquals">
+        <priority>2</priority>
+        <description>对象比较应使用 equals()，而不是 ==。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/ComparisonWithNaN">
+        <priority>3</priority>
+        <description>不要直接与 NaN 比较，应该使用 Double.isNaN()。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/ConstructorCallsOverridableMethod" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/DataflowAnomalyAnalysis" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/DetachedTestCase" /> -->
+
+    <rule ref="category/java/errorprone.xml/DoNotCallGarbageCollectionExplicitly">
+        <priority>4</priority>
+        <description>禁止显式调用 System.gc()，会影响性能。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/DoNotCallSystemExit" /> -->
+
+    <rule ref="category/java/errorprone.xml/DoNotExtendJavaLangThrowable">
+        <priority>2</priority>
+        <description>不要继承 java.lang.Throwable，推荐继承 Exception 或 RuntimeException。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/DoNotHardCodeSDCard" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/DoNotThrowExceptionInFinally" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/DontImportSun" /> -->
+
+    <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices">
+        <priority>4</priority>
+        <description>避免在 for 循环中使用 float 索引，可能导致精度问题。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EqualsNull">
+        <priority>3</priority>
+        <description>不要调用 obj.equals(null)，应该使用 == null。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/FinalizeDoesNotCallSuperFinalize" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/FinalizeOnlyCallsSuperFinalize" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/FinalizeOverloaded" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/FinalizeShouldBeProtected" /> -->
+
+    <rule ref="category/java/errorprone.xml/IdempotentOperations">
+        <priority>4</priority>
+        <description>检测无效的重复赋值操作，例如 x = x。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/ImplicitSwitchFallThrough">
+        <priority>3</priority>
+        <description>检测 switch 语句缺少 break，可能导致逻辑错误。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/InstantiationToGetClass">
+        <priority>4</priority>
+        <description>不要通过实例化来获取 Class 对象，推荐使用 MyClass.class。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/InvalidLogMessageFormat" /> -->
+
+    <rule ref="category/java/errorprone.xml/JumbledIncrementer">
+        <priority>5</priority>
+        <description>避免复杂的自增表达式（如 i = i++ + ++i）。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/JUnitSpelling" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/JUnitStaticSuite" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/LoggerIsNotStaticFinal" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/MethodWithSameNameAsEnclosingClass" /> -->
+
+    <rule ref="category/java/errorprone.xml/MisplacedNullCheck">
+        <priority>3</priority>
+        <description>检测总是为真/假的空值检查。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/MissingSerialVersionUID" /> -->
+
+    <rule ref="category/java/errorprone.xml/MissingStaticMethodInNonInstantiatableClass">
+        <priority>3</priority>
+        <description>非实例化类中必须包含私有构造函数和静态方法。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/MoreThanOneLogger" /> -->
+
+    <rule ref="category/java/errorprone.xml/NonCaseLabelInSwitch">
+        <priority>4</priority>
+        <description>switch 中存在无效标签。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/NonStaticInitializer">
+        <priority>3</priority>
+        <description>避免在类中使用非静态初始化块。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/NullAssignment" /> -->
+
+    <rule ref="category/java/errorprone.xml/OverrideBothEqualsAndHashcode">
+        <priority>2</priority>
+        <description>equals() 和 hashCode() 必须同时重写。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/OverrideBothEqualsAndHashCodeOnComparable"/> -->
+
+    <rule ref="category/java/errorprone.xml/ProperCloneImplementation">
+        <priority>3</priority>
+        <description>检测不正确的 clone() 方法实现。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/ProperLogger">
+        <priority>4</priority>
+        <description>Logger 必须声明为 private static final。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/ReplaceJavaUtilCalendar"/> -->
+    <!-- <rule ref="category/java/errorprone.xml/ReplaceJavaUtilDate"/> -->
+
+    <rule ref="category/java/errorprone.xml/ReturnEmptyCollectionRatherThanNull">
+        <priority>3</priority>
+        <description>方法返回集合时，不要返回 null，推荐返回空集合。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/ReturnFromFinallyBlock">
+        <priority>2</priority>
+        <description>禁止在 finally 中 return，会导致覆盖异常。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/SimpleDateFormatNeedsLocale" /> -->
+
+    <rule ref="category/java/errorprone.xml/SingleMethodSingleton">
+        <priority>3</priority>
+        <description>单例类中不要仅包含一个方法，应使用标准单例实现。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/SingletonClassReturningNewInstance">
+        <priority>2</priority>
+        <description>单例类不应返回新实例，应保证全局唯一。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/StaticEJBFieldShouldBeFinal" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/StringBufferInstantiationWithChar" /> -->
+
+    <rule ref="category/java/errorprone.xml/SuspiciousEqualsMethodName">
+        <priority>4</priority>
+        <description>方法名可疑：可能是 equals() 拼写错误。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/SuspiciousHashcodeMethodName">
+        <priority>4</priority>
+        <description>方法名可疑：可能是 hashCode() 拼写错误。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/SuspiciousOctalEscape">
+        <priority>4</priority>
+        <description>字符串中包含可疑的八进制转义序列。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/TestClassWithoutTestCases" /> -->
+
+    <rule ref="category/java/errorprone.xml/UnconditionalIfStatement">
+        <priority>3</priority>
+        <description>检测总是为 true/false 的 if 语句。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/UnnecessaryBooleanAssertion" /> -->
+    <!-- <rule ref="category/java/errorprone.xml/UnnecessaryCaseChange" /> -->
+
+    <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary">
+        <priority>4</priority>
+        <description>检测不必要的临时变量转换。</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals">
+        <priority>3</priority>
+        <description>equals 方法中包含无用的空值检查。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/UseCorrectExceptionLogging" /> -->
+
+    <rule ref="category/java/errorprone.xml/UseEqualsToCompareStrings">
+        <priority>2</priority>
+        <description>字符串比较应使用 equals() 而不是 ==。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/UselessPureMethodCall"/> -->
+
+    <rule ref="category/java/errorprone.xml/UseLocaleWithCaseConversions">
+        <priority>3</priority>
+        <description>使用 toLowerCase()/toUpperCase() 时必须指定 Locale。</description>
+    </rule>
+
+    <!-- <rule ref="category/java/errorprone.xml/UseProperClassLoader" /> -->
+
+
+    <!-- Empty rules -->
+    <rule ref="category/java/codestyle.xml/EmptyControlStatement">
+        <priority>2</priority>
+        <description>空的控制语句，没有实际执行内容，通常可移除以提高代码可读性</description>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml/UnnecessarySemicolon">
+        <priority>3</priority>
+        <description>不必要的分号，可删除以保持代码整洁</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock">
+        <priority>1</priority>
+        <description>空的 catch 块，会吞掉异常信息，可能掩盖潜在错误</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EmptyFinalizer">
+        <priority>1</priority>
+        <description>空的 finalizer，没有意义且可能影响垃圾回收性能</description>
+    </rule>
+
+    <!-- Multithreading rules -->
+    <rule ref="category/java/multithreading.xml/AvoidThreadGroup">
+        <priority>2</priority>
+        <description>避免使用 ThreadGroup，推荐使用 Executor 或线程池管理线程</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/AvoidUsingVolatile">
+        <priority>3</priority>
+        <description>尽量避免直接使用 volatile，使用更安全的同步或原子类替代</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/DontCallThreadRun">
+        <priority>2</priority>
+        <description>禁止直接调用 Thread.run()，应使用 start() 启动线程</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/DoubleCheckedLocking">
+        <priority>2</priority>
+        <description>双重检查锁定模式可能在某些 JVM 中失效，建议使用 volatile 或同步工具</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/NonThreadSafeSingleton">
+        <priority>2</priority>
+        <description>非线程安全的单例模式在多线程下可能导致异常状态</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/UnsynchronizedStaticFormatter">
+        <priority>3</priority>
+        <description>静态格式化工具未同步，多线程环境可能引发数据冲突</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/UseNotifyAllInsteadOfNotify">
+        <priority>3</priority>
+        <description>推荐使用 notifyAll() 替代 notify()，避免线程饥饿或死锁</description>
+    </rule>
+
+
+    <!-- Performance rules -->
+    <rule ref="category/java/performance.xml/BigIntegerInstantiation">
+        <priority>3</priority>
+        <description>避免在性能敏感代码中重复实例化 BigInteger 对象，可复用实例以提高性能</description>
+    </rule>
+
+    <rule ref="category/java/performance.xml/OptimizableToArrayCall">
+        <priority>3</priority>
+        <description>可以优化的 toArray() 调用，使用带参数的 toArray(T[] a) 方法提高性能</description>
+    </rule>
+
+    <!-- Security rules -->
+    <!-- <rule ref="category/java/security.xml/HardCodedCryptoKey" /> -->
+    <!-- <rule ref="category/java/security.xml/InsecureCryptoIv" /> -->
+    <rule ref="category/java/security.xml/HardCodedCryptoKey">
+        <priority>1</priority>
+        <description>硬编码的加密密钥，容易被反编译或泄露，建议使用安全密钥管理方案</description>
+    </rule>
+
+    <rule ref="category/java/security.xml/InsecureCryptoIv">
+        <priority>1</priority>
+        <description>不安全的初始化向量（IV），可能导致加密算法安全性下降，应使用随机生成的 IV</description>
+    </rule>
+
+</ruleset>

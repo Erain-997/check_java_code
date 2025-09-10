@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>PMD 分析报告</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- ===================== 总览信息 ===================== -->
+<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+    <h2>📊 总览 (Overview)</h2>
+    <ul>
+        <li><strong>生成时间：</strong>{report_time}</li>
+        <li><strong>执行分支：</strong>{code_branch}</li>
+        <li><strong>总违规数：</strong>{total_issues}</li>
+        <li><strong>涉及文件数：</strong>{total_files}</li>
+        <li><strong>按严重程度分类：</strong>
+            <span class="priority-high">High: {count_high}</span>  |
+            <span class="priority-warning">Warning: {count_warning}</span>  |
+            <span class="priority-medium">Medium: {count_medium}</span>  |
+            <span class="priority-low">Low: {count_low}</span>  |
+            <span class="priority-info">Info: {count_info}</span>
+        </li>
+        <li><strong>Top 5 规则：</strong>{top_rules}</li>
+        <li><strong>PMD 7.16.0 官方规则文档：</strong><a href="https://docs.pmd-code.org/latest/pmd_rules_java.html"
+                                                 target="_blank">Java 规则文档</a></li>
+        <li><strong>PMD 7.16.0 官方规则配置：</strong><a
+                href="https://github.com/pmd/pmd/blob/main/pmd-java/src/main/resources/rulesets/java/quickstart.xml"
+                target="_blank">Java 规则配置文件文档</a></li>
+    </ul>
+</div>
+
+<!-- ===================== 规则展示 ===================== -->
+<div class="collapsible">
+    <div class="collapsible-header">📋 规则清单 (Rules Overview)</div>
+    <div class="collapsible-content">
+        <!-- 筛选栏 -->
+        <div class="filter-bar">
+            <label for="severityFilter">筛选严重程度：</label>
+            <select id="severityFilter">
+                <option value="all">全部</option>
+                <option value="high">High</option>
+                <option value="warning">Warning</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+                <option value="info">Info</option>
+            </select>
+        </div>
+
+        <!-- 表格 -->
+        <table class="styled-table" id="rulesTable">
+            <thead>
+            <tr>
+                <th>#
+                    <div class="resizer"></div>
+                </th>
+                <th>规则名
+                    <div class="resizer"></div>
+                </th>
+                <th>严重程度
+                    <div class="resizer"></div>
+                </th>
+                <th>描述
+                    <div class="resizer"></div>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            {rules_rows}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- ===================== 饼图 ===================== -->
+<div class="collapsible">
+    <div class="collapsible-header">🥧 饼状图 (Pie Chart)</div>
+    <div class="collapsible-content">
+        <canvas id="pieChart" width="200" height="100"></canvas>
+    </div>
+</div>
+
+<!-- ===================== 柱状图 ===================== -->
+<div class="collapsible">
+    <div class="collapsible-header">📊 柱状图 (Bar Chart)</div>
+    <div class="collapsible-content">
+        <canvas id="barChart" width="600" height="400"></canvas>
+    </div>
+</div>
+
+<!-- ===================== 违规详情表格 ===================== -->
+<div class="collapsible">
+    <div class="collapsible-header">🔍 违规详情 (Details)</div>
+    <div class="collapsible-content">
+        <div class="scrollable-container">
+            <div class="filter-bar">
+                <!-- 筛选规则 -->
+                <label for="filter-rule">筛选规则:</label>
+                <select id="filter-rule" style="padding: 4px; margin-left: 5px;">
+                    <option value="">全部规则</option>
+                </select>
+
+                <!-- 筛选严重程度 -->
+                <label for="filter-priority">筛选严重程度:</label>
+                <select id="filter-priority" style="padding: 4px; margin-left: 5px;">
+                    <option value="">全部优先级</option>
+                    <option value="high">High</option>
+                    <option value="warning">Warning</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                    <option value="info">Info</option>
+                </select>
+
+                <label>筛选结果：</label>
+                <span id="issue-count">当前匹配违规条数：0</span>
+            </div>
+
+            <div class="scrollable-table">
+                <table id="resizableTable" class="styled-table">
+                    <thead>
+                    <tr>
+                        <th>严重程度
+                            <div class="resizer"></div>
+                        </th>
+                        <th>文件
+                            <div class="resizer"></div>
+                        </th>
+                        <th>规则
+                            <div class="resizer"></div>
+                        </th>
+                        <th>行号
+                            <div class="resizer"></div>
+                        </th>
+                        <th>信息
+                            <div class="resizer"></div>
+                        </th>
+                        <th>代码
+                            <div class="resizer"></div>
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {details_rows}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===================== 图表数据（JS变量）===================== -->
+<script>
+    const ruleLabels = {rule_labels};
+    const ruleData = {rule_data};
+    const fileLabels = {file_labels};
+    const fileData = {file_data};
+</script>
+
+<!-- ===================== 交互脚本 ===================== -->
+<script src="static/js/script.js"></script>
+</body>
+</html>

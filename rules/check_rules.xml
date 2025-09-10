@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Strict Java Bug-Catcher"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+                             https://pmd.github.io/pmd-7.0.0/ruleset_2_0_0.xsd">
+
+    <description>
+        严格Java Bug捕获规则集 - PMD 7.x 兼容版本
+        严重等级：1（最高）- 5（最低）
+    </description>
+
+    <!-- ============ 1. 红线规则（必须修复） ============ -->
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock">
+        <priority>1</priority>
+        <properties>
+            <property name="allowCommentedBlocks" value="false"/>
+        </properties>
+        <description>空的 catch 块：捕获异常但未处理，可能导致错误被忽略</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EmptyFinalizer">
+        <priority>1</priority>
+        <description>空的 finalizer：无意义的 finalize 方法，可能引发性能和资源释放问题</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/CloseResource">
+        <priority>1</priority>
+        <properties>
+            <property name="types" value="Connection,Statement,ResultSet"/>
+        </properties>
+        <description>资源未关闭：数据库连接、语句或结果集未关闭，可能导致资源泄漏</description>
+    </rule>
+
+    <!-- ============ 2. 空控制语句 ============ -->
+    <rule ref="category/java/codestyle.xml/EmptyControlStatement">
+        <priority>2</priority>
+        <description>空的控制语句：如 if/while/for 块体为空，可能是逻辑缺陷或遗留代码</description>
+    </rule>
+
+    <!-- ============ 3. 未使用变量和私有方法 ============ -->
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable">
+        <priority>4</priority>
+        <description>未使用的局部变量：声明但未使用，增加代码冗余</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod">
+        <priority>5</priority>
+        <description>未使用的私有方法：定义后未调用，属于无效代码</description>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField">
+        <priority>5</priority>
+        <description>未使用的私有字段：定义后未使用，增加维护负担</description>
+    </rule>
+
+    <!-- ============ 4. equals / clone / 可能为null的问题 ============ -->
+    <rule ref="category/java/errorprone.xml/ProperCloneImplementation">
+        <priority>3</priority>
+        <description>clone 方法未正确实现：可能导致对象拷贝不完整或行为异常</description>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EqualsNull">
+        <priority>3</priority>
+        <description>equals 与 null 比较：总是返回 false，可能是逻辑错误</description>
+    </rule>
+
+    <!-- ============ 5. 并发问题 ============ -->
+    <rule ref="category/java/multithreading.xml/AvoidSynchronizedAtMethodLevel">
+        <priority>2</priority>
+        <description>避免方法级别的 synchronized：可能导致性能下降和锁粒度过大</description>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml/AvoidThreadGroup">
+        <priority>2</priority>
+        <description>避免使用 ThreadGroup：该 API 已过时且设计缺陷明显</description>
+    </rule>
+
+    <!-- ============ 6. 安全相关 ============ -->
+    <rule ref="category/java/bestpractices.xml/AvoidUsingHardCodedIP">
+        <priority>1</priority>
+        <description>避免使用硬编码的 IP 地址：降低代码可维护性和可移植性</description>
+    </rule>
+
+    <!-- ============ 排除测试代码和生成代码 ============ -->
+    <exclude-pattern>.*/test/.*</exclude-pattern>
+    <exclude-pattern>.*/generated/.*</exclude-pattern>
+</ruleset>
