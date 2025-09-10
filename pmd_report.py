@@ -78,7 +78,7 @@ def parse_report(xml_file):
 
 
 # 3. 生成 HTML 报告
-def generate_html(ruleset, code_branch, issues, rule_counter, file_counter, output="report.html"):
+def generate_html(ruleset, code_branch, issues, rule_counter, file_counter,elapsed, output="report.html"):
     total_issues = len(issues)
     total_files = len(file_counter)
     top_rules = ",  ".join([
@@ -178,7 +178,8 @@ def generate_html(ruleset, code_branch, issues, rule_counter, file_counter, outp
         count_medium=medium_str,
         count_low=low_str,
         count_info=info_str,
-        report_time=report_time
+        report_time=report_time,
+        elapsed=elapsed
     )
 
     # ===== 输出报告 =====
@@ -200,6 +201,8 @@ if __name__ == "__main__":
     ruleset = "rules/quickstart_new.xml"
     # ruleset="rules/codestyle.xml"
     # ruleset="rules/quickstart.xml"
+
+    start_time = time.time()
     run_pmd(
         # 工具
         pmd_bin="/Users/mac/code/check/pmd-bin-7.16.0/bin/pmd",
@@ -208,10 +211,13 @@ if __name__ == "__main__":
         ruleset=ruleset,
         report_path=f"{name}.xml"
     )
+    elapsed = time.time() - start_time
+    elapsed_str = f"{elapsed:.2f}"  # 保留两位小数
+    print(f"PMD 执行耗时: {elapsed:.2f} 秒")
 
     # 2. 解析 XML
     issues, rule_counter, file_counter = parse_report(f"{name}.xml")
     print(f"共解析出 {len(issues)} 个违规")
 
     # 3. 生成 HTML 报告
-    generate_html(ruleset, code_branch, issues, rule_counter, file_counter, f"{name}.html")
+    generate_html(ruleset, code_branch, issues, rule_counter, file_counter,elapsed_str, f"{name}.html")
